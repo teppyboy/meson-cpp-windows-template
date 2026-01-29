@@ -25,10 +25,10 @@ endif
 # Source files
 sources = files('main.cpp')
 
-# Build CDP injector as shared library
-browser_injector_lib = shared_library(
-  'browser_injector',
-  'browser_injector.cpp',
+# Build shared library
+example_lib = shared_library(
+  'example_lib',
+  'example_lib.cpp',
   dependencies: [boost_dep, nlohmann_json_dep, windows_libs],
   install_dir: meson.current_source_dir() + '/bin',
   install: true
@@ -44,8 +44,8 @@ executable(
   install: true
 )
 
-# Install config directories
-# install_subdir('js', install_dir: meson.current_source_dir() + '/bin')
+# Install directories
+install_subdir('assets', install_dir: meson.current_source_dir() + '/bin')
 
 # Install config files only if they don't exist
 meson.add_install_script(
