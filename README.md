@@ -2,6 +2,23 @@
 
 This template is created for easy bootstrap of meson C/C++ project which targets Windows using MinGW or MSVC.
 
+## Building
+
+To build this template, execute these commands
+
+- Debug (default):
+```bash
+meson setup builddir
+meson install -C ./builddir
+```
+
+- Release:
+```bash
+# DO NOT USE --strip WHEN BUILDING WITH MSVC, IT DOESN'T WORK.
+meson setup builddir-release --buildtype release --optimization 3 --strip
+meson install -C ./builddir-release
+```
+
 ## Usage
 
 Fork this repository and make changes to it as needed.
